@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardrails Demo</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../agents/index.html">Agents</a></li>
+        <li><a href="../build/api.html">API Playground</a></li>
+        <li><a href="../build/architecture.html">Architecture</a></li>
+        <li><a href="../solutions/marketing.html">Marketing</a></li>
+        <li><a href="../solutions/sales.html">Sales</a></li>
+        <li><a href="guardrails.html">Guardrails</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="../changelog.html">Changelog</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="content">
+    <h1>Guardrails & Style</h1>
+    <p>Writer’s guardrails enforce your style guide, terminology and tone across all generated content. Use this page to see how drafts are corrected automatically and learn how to configure your own rules.</p>
+    <div class="card">
+      <h3>Mini Style Guide</h3>
+      <p>Define tone sliders (e.g. formal vs. casual), banned terms, inclusive language and brand‑specific vocabulary. Guardrails use these definitions to adjust AI outputs.</p>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3>Before & After Diff</h3>
+      <p>Enter some copy below and compare the original version to the corrected version using guardrails.</p>
+      <textarea id="guardrails-input" rows="4" placeholder="Enter text that might violate your style guide..." style="width:100%;padding:8px;border:1px solid #e5e7eb;border-radius:4px;margin-bottom:10px;"></textarea>
+      <button id="guardrails-run" class="btn">Apply Guardrails</button>
+      <div style="display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:250px;">
+          <h4>Original</h4>
+          <pre id="guardrails-original" style="background-color:#f9fafb;padding:10px;border:1px solid #e5e7eb;border-radius:4px;min-height:100px;"></pre>
+        </div>
+        <div style="flex:1;min-width:250px;">
+          <h4>Corrected</h4>
+          <pre id="guardrails-corrected" style="background-color:#f9fafb;padding:10px;border:1px solid #e5e7eb;border-radius:4px;min-height:100px;"></pre>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;color:#6b7280;margin-top:10px;">This interactive demo simulates a guardrails correction. In a production environment, you would call Writer’s guardrail API or apply transformations inside your agents.</p>
+  </main>
+  <footer>
+    <p>&copy; 2025 Writer Demo Site</p>
+  </footer>
+  <script src="../script.js"></script>
+  <script>
+    // Guardrails simulation: copy input to original and show a "corrected" version with simple adjustments
+    document.addEventListener('DOMContentLoaded', function() {
+      const runButton = document.getElementById('guardrails-run');
+      runButton.addEventListener('click', function() {
+        const input = document.getElementById('guardrails-input').value;
+        const original = document.getElementById('guardrails-original');
+        const corrected = document.getElementById('guardrails-corrected');
+        original.textContent = input;
+        // Example transformation: replace banned words and adjust tone
+        let output = input;
+        // Replace some example banned words
+        output = output.replace(/guys/gi, 'team');
+        output = output.replace(/ASAP/gi, 'as soon as possible');
+        // Adjust tone: ensure sentence starts with capital letter
+        output = output.replace(/\b(i)\b/g, 'I');
+        // Title case brand name (e.g. writer)
+        output = output.replace(/\bwriter\b/gi, 'Writer');
+        corrected.textContent = output;
+      });
+    });
+  </script>
+</body>
+</html>

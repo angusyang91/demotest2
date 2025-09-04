@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security & Compliance</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../agents/index.html">Agents</a></li>
+        <li><a href="../build/api.html">API Playground</a></li>
+        <li><a href="../build/architecture.html">Architecture</a></li>
+        <li><a href="../solutions/marketing.html">Marketing</a></li>
+        <li><a href="../solutions/sales.html">Sales</a></li>
+        <li><a href="guardrails.html">Guardrails</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="../changelog.html">Changelog</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="content">
+    <h1>Security & Compliance</h1>
+    <p>Writer takes security and compliance seriously. This page summarises key practices and references to further information. When building your own integration, ensure you follow these guidelines to protect your data and your customers.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Guardrails</h3>
+        <p>Guardrails aren’t just about style; they also enforce content policies, PII handling and term restrictions. Configure them to remove sensitive information and block unwanted outputs.</p>
+      </div>
+      <div class="card">
+        <h3>Data Isolation</h3>
+        <p>Ensure that user data is isolated between sessions and projects. Use separate environments and encryption where appropriate. Never log sensitive inputs or outputs.</p>
+      </div>
+      <div class="card">
+        <h3>MCP & Compliance</h3>
+        <p>The Model Control Plane (MCP) allows you to run supervised agents with full audit logs. It supports SOC2 and ISO‑compliant deployments. Consult Writer’s engineering posts for the latest compliance updates.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;">For more detailed information, see Writer’s official security documentation and blog posts on MCP security considerations.</p>
+  </main>
+  <footer>
+    <p>&copy; 2025 Writer Demo Site</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

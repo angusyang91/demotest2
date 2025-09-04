@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blueprints & Architecture</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../agents/index.html">Agents</a></li>
+        <li><a href="api.html">API Playground</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="../solutions/marketing.html">Marketing</a></li>
+        <li><a href="../solutions/sales.html">Sales</a></li>
+        <li><a href="../trust/guardrails.html">Guardrails</a></li>
+        <li><a href="../trust/security.html">Security</a></li>
+        <li><a href="../changelog.html">Changelog</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="content">
+    <h1>Blueprints & Architecture</h1>
+    <p>Understand how Writer agents are defined under the hood. Blueprints describe the nodes, edges and triggers that form an agent’s logic. Use this page to familiarise yourself with the concepts and view example blueprints.</p>
+    <section>
+      <h2>Architecture Diagram</h2>
+      <p>The image below illustrates how the user interface communicates with the underlying agent blueprint and its state machine. Replace it with your own diagram when you have one.</p>
+      <img src="../assets/architecture.png" alt="Agent architecture schematic" style="width:100%;max-width:600px;border:1px solid #e5e7eb;border-radius:8px;">
+    </section>
+    <section>
+      <h2>Example Blueprint</h2>
+      <p>This sample YAML blueprint demonstrates a simple agent that asks a question, invokes a tool and returns an answer. Study the structure to learn how to build your own agents. You can download or copy this example for experimentation.</p>
+      <pre style="background-color:#f9fafb;padding:16px;border:1px solid #e5e7eb;border-radius:4px;overflow-x:auto;">
+# Sample blueprint (YAML)
+version: "1.0"
+name: simple_question_answerer
+description: |
+  A minimal blueprint that asks a question, then uses a tool to answer it.
+nodes:
+  - id: ask_question
+    type: prompt
+    prompt: "What question would you like answered?"
+  - id: call_tool
+    type: tool
+    tool: search_api
+    input_from: ask_question
+  - id: return_answer
+    type: output
+    input_from: call_tool
+edges:
+  - from: ask_question
+    to: call_tool
+  - from: call_tool
+    to: return_answer
+      </pre>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Writer Demo Site</p>
+  </footer>
+  <script src="../script.js"></script>
+</body>
+</html>

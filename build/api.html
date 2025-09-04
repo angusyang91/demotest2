@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Playground</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../agents/index.html">Agents</a></li>
+        <li><a href="api.html">API Playground</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="../solutions/marketing.html">Marketing</a></li>
+        <li><a href="../solutions/sales.html">Sales</a></li>
+        <li><a href="../trust/guardrails.html">Guardrails</a></li>
+        <li><a href="../trust/security.html">Security</a></li>
+        <li><a href="../changelog.html">Changelog</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="content">
+    <h1>API Playground</h1>
+    <p>Experiment with Writer's API. Build and send requests through a server‑side proxy and view the responses here. This tool demonstrates how to integrate Writer programmatically.</p>
+    <div class="card">
+      <h3>Request</h3>
+      <label for="endpoint">Endpoint:</label>
+      <input type="text" id="endpoint" placeholder="e.g., /applications/{id}/run" style="width:100%;padding:8px;margin:8px 0;border:1px solid #e5e7eb;border-radius:4px;">
+      <label for="request-body">Request Body:</label>
+      <textarea id="request-body" rows="6" style="width:100%;padding:8px;margin:8px 0;border:1px solid #e5e7eb;border-radius:4px;"></textarea>
+      <button id="send-request" class="btn">Send Request</button>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3>Response</h3>
+      <pre id="response-output" style="white-space:pre-wrap;word-wrap:break-word;background-color:#f9fafb;padding:10px;border:1px solid #e5e7eb;border-radius:4px;min-height:100px;"></pre>
+    </div>
+    <p style="font-size:0.9rem;color:#6b7280;margin-top:10px;">This is a mock implementation for demonstration purposes. In a real deployment, this form should call a secure proxy (e.g., Cloudflare Worker or Vercel Edge function) that forwards requests to the Writer API while keeping your API keys hidden.</p>
+  </main>
+  <footer>
+    <p>&copy; 2025 Writer Demo Site</p>
+  </footer>
+  <script src="../script.js"></script>
+  <script>
+    // API Playground behavior: when the button is clicked, show a mock response
+    document.addEventListener('DOMContentLoaded', function() {
+      const button = document.getElementById('send-request');
+      button.addEventListener('click', function() {
+        const endpoint = document.getElementById('endpoint').value.trim();
+        const body = document.getElementById('request-body').value.trim();
+        const output = document.getElementById('response-output');
+        const sanitizedEndpoint = endpoint || '[unspecified endpoint]';
+        const sanitizedBody = body || '{}';
+        output.textContent = `Sending request to ${sanitizedEndpoint} with body:\n${sanitizedBody}\n\n[Mock Response]\n{\n  "success": true,\n  "data": { /* ...response content... */ }\n}`;
+      });
+    });
+  </script>
+</body>
+</html>
